@@ -22,13 +22,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: run monitor
+      - name: run monitor (버거킹·팀홀튼)
         env:
           NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          KEYWORDS: "버거킹,팀홀튼,오비,오비맥주,ABinbev"
+          KEYWORDS: "버거킹,팀홀튼"
+        run: python naver_telegram_monitor.py
+
+      - name: run monitor (오비맥주)
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID_OB }}
+          KEYWORDS: "메타엠,오비맥주 유출,오비맥주 개인정보"
         run: python naver_telegram_monitor.py
 
       - name: save state
