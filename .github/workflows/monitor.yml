@@ -1,8 +1,6 @@
 name: naver-news-telegram-monitor
 
 on:
-  schedule:
-    - cron: "*/10 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -30,7 +28,7 @@ jobs:
           NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          KEYWORDS: "버거킹,팀홀튼"
+          KEYWORDS: "버거킹,팀홀튼,오비,오비맥주,ABinbev"
         run: python naver_telegram_monitor.py
 
       - name: save state
